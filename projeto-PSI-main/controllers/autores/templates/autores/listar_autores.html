@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block css %} <link rel="stylesheet" href="{{ url_for('autores.static', filename='css/style.css')}}"> {% endblock %}
+{% block title %} Listar autores {% endblock %}
+
+{% block conteudo %}
+<main>
+    
+    <section id="autores">
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+        {% if usuario %}
+                <h1>Autores cadastrados por você</h1>
+        {% else %}
+            <h1>Autores cadastrados</h1>
+        {% endif %}
+        {% if autores %}
+            {% for autor in autores %}
+                <div class="autor">
+                    <h3>{{autor.nome}}</h3>
+                    <h4><b>País:</b> {{autor.pais}}</h4>
+                    <div>
+                        <a href="{{url_for('autores.livros_do_autor', autor_id=autor.id)}}">Livros</a>
+                        <a href="{{url_for('autores.excluir_autor', autor_id=autor.id)}}">Remover autor</a>
+                        <a href="{{url_for('autores.editar_autor', autor_id=autor.id)}}">Editar autor</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Nenhum autor cadastrado.</p>
+        {% endif %}
+
+        {% if usuario %}
+            <a href="{{url_for('autores.cadastrar_autores')}}">Cadastrar autor</a>
+            <a href="{{url_for('autores.listar_autores')}}">Ver todos os autores</a>
+        {% else %}
+            <a href="{{url_for('autores.cadastrar_autores')}}">Cadastrar autor</a>
+            <a href="{{url_for('autores.listar_autores_do_usuario')}}">Ver autores cadastrados por você</a>
+        {% endif %}
+    </section>
+    
+</main>
+{% endblock %}

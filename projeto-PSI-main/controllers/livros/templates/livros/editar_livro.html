@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block css %} <link rel="stylesheet" href="{{ url_for('livros.static', filename='css/style.css')}}"> {% endblock %}
+{% block title %} Editar Livro {% endblock %}
+
+{% block conteudo %}
+<main>
+    <section id="section1"></section>
+    <section id="section2">
+        <h1>Editar livro</h1>
+        <p>Mude as informações que desejar sobre o livro:</p>
+        <form action="{{url_for('livros.editar_livro', id_livro=livro.id)}}" method="post">
+            <input type="text" name="titulo" placeholder="Título" maxlength="200">
+            <input type="number" name="ano" placeholder="Ano">
+            <select name="autor_id">
+                <option value="">Selecione o autor</option>
+                {% for autor in autores %}
+                    <option value={{autor.id}}>{{autor.nome}}</option>
+                {% endfor %}
+            </select>
+            <button class="btn">Editar autor</button>
+        </form>
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+    </section>
+</main>
+{% endblock %}

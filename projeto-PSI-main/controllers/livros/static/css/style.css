@@ -1,0 +1,116 @@
+main {
+    display: flex;
+    padding: 0px;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+section {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+}
+
+#livros {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    width: 100%;
+    gap: 30px;
+    margin-top: 450px;
+}
+
+.livro {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    background-color: rgb(214, 174, 251);
+    flex-direction: column;
+    color: black;
+    padding: 20px;
+    border-radius: 20px;
+    width: 80%;
+    gap: 10px;
+}
+
+.livro div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.livro h3 {
+    font-size: 32px;
+}
+
+.livro h4 {
+    font-size: 24px;
+}
+
+.livro a {
+    background-color: rgb(51, 51, 138);
+    font-size: 24px;
+    color: white;
+    border: none;
+    text-decoration: none;
+    border-radius: 40px;
+    padding: 15px;
+    width: 100%;
+    text-align: center;
+}
+
+section h1 {
+    font-size: 48px;
+}
+
+section p {
+    font-size: 24px;
+}
+
+section a, form button {
+    background-color: rgb(51, 51, 138);
+    font-size: 28px;
+    color: white;
+    border: white 2px solid;
+    text-decoration: none;
+    border-radius: 40px;
+    padding: 15px;
+    width: 600px;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+form input, form select {
+    padding: 15px;
+    font-size: 24px;
+    border-radius: 40px;
+    border: grey 2px solid;
+    width: 600px;
+}
+
+form input:focus {
+    border: rgb(158, 1, 255) 4px solid;
+}
+
+#section1 {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(6, 2, 59, 0.6)), url("../images/books.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+}

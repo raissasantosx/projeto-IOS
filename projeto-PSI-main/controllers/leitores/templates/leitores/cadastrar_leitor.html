@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block css %} <link rel="stylesheet" href="{{ url_for('leitores.static', filename='css/style.css')}}"> {% endblock %}
+{% block title %} Cadastro Leitor {% endblock %}
+
+{% block conteudo %}
+<main>
+    <section id="section1"></section>
+    <section id="section2">
+        <h1>Cadastrar leitor</h1>
+        <p>Preencha o seguinte sobre o leitor.</p>
+        <form action="{{url_for('leitores.cadastrar_leitor')}}" method="post">
+            <input type="text" name="nome" placeholder="Nome" maxlength="80">
+            <button class="btn">Cadastrar leitor</button>
+        </form>
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+    </section>
+</main>
+{% endblock %}

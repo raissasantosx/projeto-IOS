@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block css %} <link rel="stylesheet" href="{{ url_for('livros.static', filename='css/style.css')}}"> {% endblock %}
+{% block title %} Livros emprestados {% endblock %}
+
+{% block conteudo %}
+<main>
+    <section id="livros">
+        {% if usuario %}
+            <h1>Seus empréstimos de {{leitor.nome}}</h1>
+        {% else %}
+            <h1>Livros emprestados por {{leitor.nome}}</h1>
+        {% endif %}
+        {% if livros %}
+            {% for livro in livros %}
+                <div class="livro">
+                    <h3>{{livro.titulo}}</h3>
+                    <h4><b>Ano de publicação:</b> {{livro.ano}}</h4>
+                    <h4><b>Autor:</b> {{livro.autor_nome}}</h4>
+                    <a href="{{ url_for('livros.devolver_livro', id_livro=livro.id, id_leitor=leitor.id)}}">Devolver livro</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Nenhum livro emprestado por {{leitor.nome}}.</p>
+        {% endif %}
+        <a href="{{url_for('livros.listar_livros_do_usuario')}}">Livros cadastrados por você</a>
+    </section>
+    
+</main>
+{% endblock %}

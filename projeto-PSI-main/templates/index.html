@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %} Página Inicial {% endblock %}
+
+{% block conteudo %}
+<main>
+    {% if usuario %}
+    <section id="inicio_logado">
+        <div>
+            <div>
+                <h3>Acesse</h3>
+                <h1>Livros cadastrados</h1>
+                <a href="{{url_for('livros.listar_livros')}}">Seus livros</a>
+                <br>
+                <h3>Acesse</h3>
+                <h1>Autores cadastrados</h1>
+                <a href="{{url_for('autores.listar_autores')}}">Seus autores</a>
+            </div>
+            <div>
+                <h3>Cadastre</h3>
+                <h1>Um novo livro</h1>
+                <a href="{{url_for('livros.cadastrar_livro')}}">Cadastrar livro</a>
+                <br>
+                <h3>Cadastre</h3>
+                <h1>Um novo autor</h1>
+                <a href="{{url_for('autores.cadastrar_autores')}}">Cadastrar autor</a>
+            </div>
+            <div>
+                <h3>Cadastre</h3>
+                <h1>Um novo leitor</h1>
+                <a href="{{url_for('leitores.cadastrar_leitor')}}">Cadastrar leitor</a>
+                <br>
+                <h3>Realize</h3>
+                <h1>Um novo empréstimo</h1>
+                <a href="{{url_for('livros.emprestar_livro')}}">Emprestar</a>
+            </div>
+        </div>
+    </section>
+    {% else %}
+        <section id="inicio">
+            <div>
+                <h3>Você merece um</h3>
+                <h1>Site para organizar suas leituras</h1>
+                <p>Utilize nossa plataforma e cadastre livros, autores e muito mais! Nela você consegue manter suas leituras todas em um só lugar!</p>
+                <a href="{{url_for('auth.login')}}">Entre na plataforma</a>
+            </div>
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

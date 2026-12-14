@@ -1,0 +1,177 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    flex-direction: column;
+    position: absolute;
+}
+
+header > div {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(66, 66, 171);
+    padding: 30px 0px 30px 0px;
+    padding-inline: 200px;
+    width: 100%;
+}
+
+header > nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0px 10px 0px;
+    padding-inline: 200px;
+    background-color: rgb(223, 194, 250);
+}
+
+header > nav > a {
+    font-size: 20px;
+    color: rgb(66, 66, 171);
+}
+
+main {
+    height: 100%;
+    width: 100%;
+}
+
+#inicio_logado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: white;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(6, 2, 59, 0.6)), url("/static/images/library.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+#inicio_logado > div {
+    display: flex;
+    justify-content: space-between ;
+    padding-inline: 200px;
+    width: 100%;
+    height: 100%;
+}
+
+#inicio_logado > div > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 50%;
+    height: 100%;
+    gap: 10px;
+}
+
+#inicio_logado > div > div > h1 {
+    text-align: center;
+    font-size: 40px;
+}
+
+#inicio_logado > div > div > h3 {
+    font-size: 36px;
+    font-weight: normal;
+}
+
+#inicio_logado > div > div > a {
+    background-color: rgb(51, 51, 138);
+    font-size: 28px;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    width: 400px;
+    
+}
+
+#inicio {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    color: white;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(6, 2, 59, 0.6)), url("/static/images/library.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+#inicio div {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    padding-inline: 200px;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+#inicio div h1 {
+    font-size: 52px;
+}
+
+#inicio div h3 {
+    font-size: 36px;
+    font-weight: normal;
+}
+
+#inicio div p {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+#inicio div a {
+    background-color: rgb(51, 51, 138);
+    font-size: 28px;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    width: 400px;
+    
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+header h1 {
+    font-size: 48px;
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+nav a {
+    font-size: 24px;
+    color: white;
+    text-decoration: none;
+}
+
+ul li {
+    font-size: 24px;
+}
+
+section > a:hover, section > div > div > a:hover, form > button:hover {
+    background-color: rgb(43, 7, 109);
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
